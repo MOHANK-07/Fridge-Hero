@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FRIDGE HERO - Culinary Excellence</title>
+    <style>
+
+:root{
+--bg-main:#F8F5F0;--bg-soft:#F3EEE8;--card-bg:#FCFAF7;
+--primary:#7A3047;--primary-dark:#622538;--gold:#D9B55A;
+--heading:#7A3047;--text:#7D8B74;--placeholder:#B9ADA3;
+--border:#E7DCCF;--shadow:rgba(122,48,71,.12);
+}
+body{background:radial-gradient(circle at left top,#FFF4C9 0%,transparent 35%),radial-gradient(circle at right bottom,#F8D8D8 0%,transparent 35%),repeating-linear-gradient(135deg,#F8F5F0,#F8F5F0 24px,#F5F1EB 24px,#F5F1EB 28px)!important;color:var(--text)!important;}
+header,footer{background:rgba(252,250,247,.92)!important;border-color:var(--border)!important;}
+.input-card,.recipe-card{background:var(--card-bg)!important;border:2px solid var(--border)!important;box-shadow:0 15px 35px var(--shadow)!important;}
+.header-title,.card-title,.recipe-name,.recipe-section-title,.ingredient-label,.hero-title{color:var(--heading)!important;text-shadow:none!important;}
+.hero-subtitle,.recipe-description,.step-text,.serving-text,.header-subtitle{color:var(--text)!important;}
+.ingredient-input{background:#FBF8F5!important;border:2px solid var(--border)!important;color:var(--text)!important;}
+.ingredient-input::placeholder{color:var(--placeholder)!important;}
+.cook-button{background:linear-gradient(90deg,var(--primary),var(--primary-dark))!important;color:white!important;border:none!important;border-radius:50px!important;}
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+        html, 
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(
+        135deg,
+        #f4c542 0%,
+        #e63946 45%,
+        #c1121f 100%
+    );
+    min-height: 100vh;
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+
+        /* Background Pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(160, 82, 45, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(to bottom, rgba(20, 18, 15, 0.98), rgba(30, 27, 23, 0.95));
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 2rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .header-tagline {
+            font-size: 0.75rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: #d4af37;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .header-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #d4af37;
+            letter-spacing: 0.15em;
+            text-shadow: 0 4px 20px rgba(212, 175, 55, 0.15);
+            margin-bottom: 0.25rem;
+        }
+
+        .header-subtitle {
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+            color: #b8860b;
+            font-weight: 300;
+        }
+
+        /* Main Container */
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            margin-bottom: 4rem;
+            padding: 2rem;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            letter-spacing: 0.05em;
+        }
+
+        .hero-title .highlight {
+            color: #d4af37;
+            text-shadow: 0 2px 10px rgba(212, 175, 55, 0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: #c9b89f;
+            font-weight: 300;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+            letter-spacing: 0.02em;
+        }
+
+        /* Input Card */
+        .input-card {
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 25px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+        }
+
+        .card-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: #d4af37;
+            margin-bottom: 2.5rem;
+            text-align: center;
+            letter-spacing: 0.08em;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .card-title .icon {
+            font-size: 1.8rem;
+        }
+
+        /* Ingredients Grid - 3 in a Row */
+        .ingredients-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .ingredient-box {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ingredient-label {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.95rem;
+            color: #d4af37;
+            margin-bottom: 0.8rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .ingredient-input {
+            padding: 1rem 1.2rem;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .ingredient-input::placeholder {
+            color: rgba(212, 175, 55, 0.4);
+            font-weight: 300;
+        }
+
+        .ingredient-input:focus {
+            outline: none;
+            border-color: #d4af37;
+            background: rgba(30, 27, 23, 0.8);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+        }
+
+        /* Error Message */
+        .error-message {
+            color: #ff6b6b;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 0.02em;
+            padding: 1rem;
+            background: rgba(255, 107, 107, 0.1);
+            border-radius: 8px;
+            border-left: 3px solid #ff6b6b;
+        }
+
+        /* Success Message */
+        .success-message {
+            color: #51cf66;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 1rem;
+            background: rgba(81, 207, 102, 0.1);
+            border-radius: 8px;
+            border-left: 3px solid #51cf66;
+        }
+
+        /* Cook Button */
+        .cook-button {
+            width: 100%;
+            padding: 1.5rem;
+            border: 2px solid #d4af37;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #d4af37 0%, #c19a1a 100%);
+            color: #0f0e0d;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+            box-shadow: 
+                0 10px 30px rgba(212, 175, 55, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cook-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cook-button:hover:not(:disabled)::before {
+            left: 100%;
+        }
+
+        .cook-button:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 
+                0 15px 40px rgba(212, 175, 55, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .cook-button:active:not(:disabled) {
+            transform: translateY(-1px);
+        }
+
+        .cook-button:disabled {
+            opacity: 0.8;
+            cursor: not-allowed;
+        }
+
+        /* Loading State */
+        .loading-container {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 2rem;
+            gap: 2rem;
+        }
+
+        .loading-container.show {
+            display: flex;
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            position: relative;
+        }
+
+        .spinner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 3px solid rgba(212, 175, 55, 0.2);
+            border-top-color: #d4af37;
+            border-radius: 50%;
+            animation: spin 1.5s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            color: #d4af37;
+            letter-spacing: 0.05em;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 1; }
+        }
+
+        /* Recipe Card */
+        .recipe-card {
+            background: linear-gradient(135deg, rgba(45, 38, 34, 0.8), rgba(60, 50, 45, 0.8));
+            border: 2px solid #d4af37;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 
+                0 30px 80px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 rgba(212, 175, 55, 0.3);
+            animation: slideUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: none;
+        }
+
+        .recipe-card.show {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .recipe-header {
+            text-align: center;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+            margin-bottom: 2rem;
+        }
+
+        .recipe-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            color: #d4af37;
+            margin-bottom: 0.8rem;
+            letter-spacing: 0.08em;
+            font-weight: 700;
+            text-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+        }
+
+        .chef-badge {
+            font-size: 0.85rem;
+            color: #b8860b;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* Recipe Sections */
+        .recipe-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .recipe-section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: #d4af37;
+            margin-bottom: 1.2rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        /* Featured Ingredients */
+        .ingredients-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .ingredient-badge {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(160, 82, 45, 0.2));
+            border: 1px solid #d4af37;
+            color: #d4af37;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.1);
+        }
+
+        /* Description */
+        .recipe-description {
+            font-size: 1.1rem;
+            color: #c9b89f;
+            line-height: 1.9;
+            font-style: italic;
+            font-weight: 300;
+            letter-spacing: 0.01em;
+        }
+
+        /* Cooking Steps */
+        .steps-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            flex-shrink: 0;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #d4af37, #c19a1a);
+            color: #0f0e0d;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.4rem;
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .step-text {
+            color: #c9b89f;
+            font-size: 1rem;
+            line-height: 1.8;
+            padding-top: 0.5rem;
+            font-weight: 300;
+            letter-spacing: 0.01em;
+        }
+
+        /* Serving Suggestion */
+        .serving-box {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(160, 82, 45, 0.1));
+            border-left: 4px solid #d4af37;
+            border-radius: 10px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .serving-text {
+            color: #c9b89f;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            font-style: italic;
+            font-weight: 300;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(to top, rgba(15, 14, 13, 0.98), rgba(30, 27, 23, 0.95));
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            margin-top: 4rem;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-label {
+            font-size: 0.8rem;
+            color: #b8860b;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .chef-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            color: #d4af37;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.1em;
+            font-weight: 700;
+        }
+
+        .chef-title {
+            color: #b8860b;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            font-weight: 300;
+            letter-spacing: 0.02em;
+        }
+
+        .footer-contact {
+            color: #b8860b;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-contact a {
+            color: #d4af37;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid transparent;
+        }
+
+        .footer-contact a:hover {
+            border-bottom-color: #d4af37;
+        }
+
+        .footer-bottom {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            color: #8b7355;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-title {
+                font-size: 1.8rem;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .recipe-name {
+                font-size: 2rem;
+            }
+
+            .ingredients-container {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .input-card, .recipe-card {
+                padding: 2rem;
+            }
+
+            .recipe-section-title {
+                font-size: 1.2rem;
+            }
+
+            .ingredients-badges {
+                flex-direction: column;
+            }
+
+            .ingredient-badge {
+                width: 100%;
+                text-align: center;
+            }
+
+            main {
+                padding: 2rem 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-title {
+                font-size: 1.5rem;
+            }
+
+            .recipe-name {
+                font-size: 1.5rem;
+            }
+
+            .input-card, .recipe-card {
+                padding: 1.5rem;
+            }
+        }
+    
+.hero-title,
+.card-title,
+.ingredient-label,
+.header-title {
+    color: #7A3047 !important;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+}
+
+</style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="header-tagline">✨ Executive Chef's Selection ✨</div>
+            <h1 class="header-title">FRIDGE HERO</h1>
+            <div class="header-subtitle">Culinary Excellence Unveiled</div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <div class="hero">
+            <h2 class="hero-title">
+                Transform Your Pantry Into <span class="highlight">Gourmet Magic</span>
+            </h2>
+            <p class="hero-subtitle">
+                Enter three humble ingredients from your kitchen, and let our AI chef create an elegant, sophisticated dish worthy of the finest dining establishments.
+            </p>
+        </div>
+
+        <!-- Input Card -->
+        <div class="input-card">
+            <h3 class="card-title">
+                <span class="icon">🍳</span>
+                Your Pantry
+            </h3>
+
+            <!-- Ingredients Container -->
+            <div class="ingredients-container">
+                <div class="ingredient-box">
+                    <label class="ingredient-label">Ingredient 1</label>
+                    <input 
+                        type="text" 
+                        id="ingredient1" 
+                        class="ingredient-input" 
+                        placeholder="Bread"
+                        autocomplete="off"
+                    />
+                </div>
+                <div class="ingredient-box">
+                    <label class="ingredient-label">Ingredient 2</label>
+                    <input 
+                        type="text" 
+                        id="ingredient2" 
+                        class="ingredient-input" 
+                        placeholder="Eggs"
+                        autocomplete="off"
+                    />
+                </div>
+                <div class="ingredient-box">
+                    <label class="ingredient-label">Ingredient 3</label>
+                    <input 
+                        type="text" 
+                        id="ingredient3" 
+                        class="ingredient-input" 
+                        placeholder="Peanut Butter"
+                        autocomplete="off"
+                    />
+                </div>
+            </div>
+
+            <!-- Messages -->
+            <div id="errorMessage" class="error-message" style="display: none;"></div>
+            <div id="successMessage" class="success-message" style="display: none;"></div>
+
+            <!-- Cook Button -->
+            <button class="cook-button" onclick="generateRecipe()">
+                ✨ Cook Magic ✨
+            </button>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loadingContainer" class="loading-container">
+            <div class="spinner"></div>
+            <p class="loading-text">🍳 Cooking Something Magical...</p>
+        </div>
+
+        <!-- Recipe Card -->
+        <div id="recipeCard" class="recipe-card"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p class="footer-label">Curated under the guidance of</p>
+            <h3 class="chef-name">Chef Mohan K</h3>
+            <p class="chef-title">Recognized as one of the greatest chefs in the world</p>
+            <p class="footer-contact">
+                For reservations, collaborations & culinary inquiries —
+                <a href="mailto:mohank.exec@gmail.com">mohank.exec@gmail.com</a>
+            </p>
+            <div class="footer-bottom">
+                © 2024 Fridge Hero | Premium Culinary Excellence | Powered by Advanced AI
+            </div>
+        </div>
+    </footer>
+
+    <!-- Load Config -->
+    <script src="config.js"></script>
+
+    <!-- Main App Script -->
+    <script>
+        // =====================================================
+        // FRIDGE HERO - MAIN APPLICATION
+        // =====================================================
+
+        function showError(message) {
+            const errorEl = document.getElementById('errorMessage');
+            errorEl.textContent = message;
+            errorEl.style.display = 'block';
+            document.getElementById('successMessage').style.display = 'none';
+        }
+
+        function showSuccess(message) {
+            const successEl = document.getElementById('successMessage');
+            successEl.textContent = message;
+            successEl.style.display = 'block';
+            document.getElementById('errorMessage').style.display = 'none';
+        }
+
+        function hideMessages() {
+            document.getElementById('errorMessage').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'none';
+        }
+
+        function showLoading(show) {
+            const loading = document.getElementById('loadingContainer');
+            loading.classList.toggle('show', show);
+
+            if(show){
+                setTimeout(() => {
+                    loading.scrollIntoView({behavior:'smooth', block:'center'});
+                }, 100);
+            }
+        }
+
+        function hideRecipe() {
+            document.getElementById('recipeCard').classList.remove('show');
+        }
+
+        function getIngredients() {
+            return [
+                document.getElementById('ingredient1').value.trim(),
+                document.getElementById('ingredient2').value.trim(),
+                document.getElementById('ingredient3').value.trim()
+            ];
+        }
+
+        function validateIngredients(ingredients) {
+            if (ingredients.some(ing => ing === '')) {
+                showError('❌ Please enter all 3 ingredients');
+                return false;
+            }
+            hideMessages();
+            return true;
+        }
+
+        function parseRecipeResponse(text) {
+            const lines = text.split('\n').filter(line => line.trim());
+            
+            let dishName = 'Chef\'s Creation';
+            let description = '';
+            let steps = [];
+            let servingSuggestion = '';
+            let currentSection = '';
+            
+            for (let line of lines) {
+                line = line.trim().replace(/<[^>]*>/g, '');
+                
+                if (line.includes('Dish Name:')) {
+                    dishName = line.replace(/^.*?Dish Name:?\s*/i, '').replace(/\*\*/g, '');
+                } else if (line.includes('Short Description:')) {
+                    currentSection = 'description';
+                    description = line.replace(/^.*?Short Description:?\s*/i, '').replace(/\*\*/g, '');
+                } else if (line.includes('3-Step Recipe:') || line.includes('Cooking Instructions:')) {
+                    currentSection = 'steps';
+                } else if (line.includes('Serving')) {
+                    currentSection = 'serving';
+                    servingSuggestion = line.replace(/^.*?Serving.*?:\s*/i, '').replace(/\*\*/g, '');
+                } else if (currentSection === 'description' && line && !line.includes(':')) {
+                    description += ' ' + line;
+                } else if (currentSection === 'steps' && line && (line.match(/^[0-9]\./) || line.match(/^Step/i))) {
+                    steps.push(line.replace(/^[0-9]\.\s*/, '').replace(/^Step\s*[0-9]:\s*/i, '').replace(/\*\*/g, ''));
+                } else if (currentSection === 'serving' && line && !line.includes(':')) {
+                    servingSuggestion += ' ' + line;
+                }
+            }
+            
+            return {
+                dishName: dishName.replace(/\*\*/g, '').trim() || 'Chef\'s Masterpiece',
+                description: description.trim().replace(/\*\*/g, ''),
+                steps: steps.slice(0, 3).filter(s => s.trim()),
+                servingSuggestion: servingSuggestion.trim().replace(/\*\*/g, '')
+            };
+        }
+
+        async function generateRecipe() {
+            
+            const ingredients = getIngredients();
+            
+            if (!validateIngredients(ingredients)) return;
+
+            showLoading(true);
+            hideRecipe();
+            hideMessages();
+
+            try {
+                // Check if CONFIG is available
+                if (typeof CONFIG === 'undefined') {
+                    throw new Error('Config file not loaded. Make sure config.js is referenced before this script.');
+                }
+
+                const apiKey = CONFIG.GEMINI_API_KEY;
+                
+                if (!apiKey || apiKey.includes('YOUR_API_KEY')) {
+                    throw new Error('Please configure your API key in config.js');
+                }
+
+                const prompt = `You are a creative chef assistant. The user has these 3 ingredients:
+1. ${ingredients[0]}
+2. ${ingredients[1]}
+3. ${ingredients[2]}
+
+Create a delicious and attractive dish using these ingredients.
+
+IMPORTANT:
+- Dish name must be short, simple and catchy.
+- Use 2 to 4 words maximum.
+- Avoid long, fancy, royal or French-style names.
+- Examples: Egg Toast, Crunchy Sandwich, Peanut Delight, Golden Bites, Veggie Wrap.
+
+Only use 3 main steps to finish.
+
+Return the answer in EXACTLY this format (no HTML tags, no extra formatting):
+Dish Name: [creative name]
+Short Description: [elegant description of the dish]
+3-Step Recipe:
+1. [first step]
+2. [second step]
+3. [third step]
+Serving Suggestion: [professional serving tip]`;
+
+                const response = await fetch(
+                    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
+                    {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            contents: [
+                                {
+                                    parts: [
+                                        {
+                                            text: prompt,
+                                        },
+                                    ],
+                                },
+                            ],
+                        }),
+                    }
+                );
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    console.error('API Error:', errorData);
+                    throw new Error(`API Error: ${errorData.error?.message || response.statusText}`);
+                }
+
+                const data = await response.json();
+                const generatedText = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+                
+                if (!generatedText) {
+                    throw new Error('No recipe generated from API');
+                }
+
+                const recipe = parseRecipeResponse(generatedText);
+                
+                if (!recipe.dishName || recipe.steps.length === 0) {
+                    throw new Error('Failed to parse recipe properly');
+                }
+
+                displayRecipe(recipe, ingredients);
+                showSuccess('✨ Your masterpiece is ready!');
+            } catch (err) {
+                console.error('Error:', err);
+                showError(`❌ ${err.message || 'Unable to generate recipe. Please try again.'}`);
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        function displayRecipe(recipe, ingredients) {
+            const recipeHTML = `
+                <div class="recipe-header">
+                    <h2 class="recipe-name">${recipe.dishName}</h2>
+                    <p class="chef-badge">🌟 Executive Chef's Selection 🌟</p>
+                </div>
+
+                <div class="recipe-section">
+                    <h3 class="recipe-section-title">🥘 Featured Ingredients</h3>
+                    <div class="ingredients-badges">
+                        ${ingredients.map(ing => `<span class="ingredient-badge">${ing}</span>`).join('')}
+                    </div>
+                </div>
+
+                <div class="recipe-section">
+                    <h3 class="recipe-section-title">✨ Description</h3>
+                    <p class="recipe-description">${recipe.description}</p>
+                </div>
+
+                <div class="recipe-section">
+                    <h3 class="recipe-section-title">👨‍🍳 Cooking Instructions</h3>
+                    <div class="steps-list">
+                        ${recipe.steps.map((step, idx) => `
+                            <div class="step-item">
+                                <div class="step-number">${idx + 1}</div>
+                                <p class="step-text">${step}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="recipe-section">
+                    <div class="serving-box">
+                        <h3 class="recipe-section-title">🍽️ Serving Suggestion</h3>
+                        <p class="serving-text">${recipe.servingSuggestion}</p>
+                    </div>
+                </div>
+            `;
+            
+            const recipeCard = document.getElementById('recipeCard');
+            recipeCard.innerHTML = recipeHTML;
+            recipeCard.classList.add('show');
+        }
+
+        // Allow Enter key to submit
+        ['ingredient1', 'ingredient2', 'ingredient3'].forEach(id => {
+            document.getElementById(id).addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') generateRecipe();
+            });
+        });
+
+        // API Key check on load
+        window.addEventListener('load', () => {
+            if (typeof CONFIG === 'undefined') {
+                showError('⚠️ Config file not loaded. Please ensure config.js is in the same directory.');
+            }
+        });
+    </script>
+</body>
+</html>
